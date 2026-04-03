@@ -1,0 +1,285 @@
+/* =========================
+   MAIN PAGE STYLES
+========================= */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6, .serif, .chapter-header, .font-bold {
+    font-family: 'Merriweather', serif;
+    font-weight: 700;
+    color: inherit;
+    line-height: 1.3;
+}
+
+.chapter-header {
+    border-bottom: 3px solid #3b82f6;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.page-container {
+    background: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    min-height: 100vh;
+    padding: 2rem;
+    border-radius: 0.5rem;
+}
+
+/* =========================
+   PRINT STYLES
+========================= */
+@media print {
+    body { background: white; font-family: 'Merriweather', serif; color: black; }
+    .sidebar, .no-print { display: none !important; }
+    .main-content { margin-left: 0 !important; width: 100% !important; padding: 0 !important; }
+    .page-break { page-break-before: always; }
+    .print-cover { height: 100vh; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    a { text-decoration: none; color: black; }
+    #writing-scaffolding .vst-container { box-shadow: none; border: 1px solid #ddd; }
+}
+
+/* =========================
+   MOBILE & TABLET RESPONSIVE
+========================= */
+
+/* Mobile (phones) */
+@media (max-width: 767px) {
+    .sidebar { display: none !important; }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 1rem !important;
+        max-width: 100% !important;
+    }
+
+    body { font-size: 0.875rem; }
+
+    h1 { font-size: 1.75rem !important; }
+    h2 { font-size: 1.5rem !important; }
+    h3 { font-size: 1.25rem !important; }
+    h4 { font-size: 1rem !important; }
+    .chapter-header { font-size: 1.125rem !important; }
+
+    #writing-scaffolding .vst-container h1 { font-size: 1.5rem !important; }
+    #writing-scaffolding .vst-container h2 { font-size: 1.25rem !important; }
+    #writing-scaffolding .vst-frame-title { font-size: 0.8rem !important; }
+
+    .page-container { padding: 1.25rem !important; border-radius: 0.75rem; }
+    table { font-size: 0.75rem; }
+    .grid { grid-template-columns: 1fr !important; }
+    #cover { padding: 2rem 1rem !important; }
+
+    /* Writing scaffolding elements */
+    #writing-scaffolding .vst-container p,
+    #writing-scaffolding .vst-tip,
+    #writing-scaffolding .vst-brick,
+    #writing-scaffolding .vst-finger { font-size: 0.75rem !important; }
+
+    #mobileMenu a { font-size: 0.875rem; }
+}
+
+/* Tablet (portrait & small landscape) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .sidebar { width: 14rem; }
+    .main-content {
+        margin-left: 14rem !important;
+        padding: 1.5rem !important;
+    }
+
+    body { font-size: 0.9375rem; }
+
+    h1 { font-size: 2rem !important; }
+    h2 { font-size: 1.5rem !important; }
+    h3 { font-size: 1.25rem !important; }
+    h4 { font-size: 1.125rem !important; }
+    .chapter-header { font-size: 1.25rem !important; }
+
+    #writing-scaffolding .vst-container h1 { font-size: 1.75rem !important; }
+    #writing-scaffolding .vst-container h2 { font-size: 1.5rem !important; }
+    #writing-scaffolding .vst-frame-title { font-size: 0.85rem !important; }
+
+    #writing-scaffolding .vst-container p,
+    #writing-scaffolding .vst-tip,
+    #writing-scaffolding .vst-brick,
+    #writing-scaffolding .vst-finger { font-size: 0.875rem !important; }
+}
+
+/* ===============================
+   SCAFFOLDING CSS (VST TOOLS)
+============================== */
+:root {
+    --vst-subject-color: #ffadad;
+    --vst-verb-color: #ffd6a5;
+    --vst-object-color: #fdffb6;
+    --vst-detail-color: #caffbf;
+    --vst-primary-bg: #f8f9fa;
+    --vst-border-style: 2px dashed #adb5bd;
+}
+
+#writing-scaffolding .vst-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    font-family: 'Inter', sans-serif;
+}
+
+#writing-scaffolding .vst-container h1,
+#writing-scaffolding .vst-container h2 {
+    font-family: 'Merriweather', serif;
+}
+
+#writing-scaffolding .vst-container h1 {
+    text-align: left;
+    color: black;
+    border-bottom: 3px solid #dee2e6;
+    padding-bottom: 10px;
+}
+
+#writing-scaffolding .vst-container h2 {
+    color: #212529;
+    margin-top: 40px;
+    border-left: 5px solid #6c757d;
+    padding-left: 15px;
+}
+
+#writing-scaffolding .vst-brick-grid {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+#writing-scaffolding .vst-brick {
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    flex: 1;
+    min-width: 120px;
+    border: 2px solid rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+#writing-scaffolding .vst-brick:hover { transform: translateY(-5px); }
+
+#writing-scaffolding .vst-brick-subject { background-color: var(--vst-subject-color); }
+#writing-scaffolding .vst-brick-verb    { background-color: var(--vst-verb-color); }
+#writing-scaffolding .vst-brick-object  { background-color: var(--vst-object-color); }
+#writing-scaffolding .vst-brick-detail  { background-color: var(--vst-detail-color); }
+
+#writing-scaffolding .vst-frame-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#writing-scaffolding .vst-frame {
+    border: var(--vst-border-style);
+    padding: 15px;
+    min-height: 150px;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+#writing-scaffolding .vst-frame-title {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 10px;
+    display: block;
+}
+
+#writing-scaffolding .vst-hand {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    margin-top: 40px;
+    height: 250px;
+    background: #f1f3f5;
+    border-radius: 50% 50% 0 0;
+    padding: 20px;
+}
+
+#writing-scaffolding .vst-finger {
+    width: 60px;
+    background: #dee2e6;
+    border-radius: 30px 30px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 10px;
+    font-size: 0.8rem;
+    text-align: center;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+#writing-scaffolding .vst-finger:hover { background: #ced4da; height: 110%; }
+
+#writing-scaffolding .vst-sight  { height: 70%; border-top: 5px solid #4cc9f0; }
+#writing-scaffolding .vst-sound  { height: 90%; border-top: 5px solid #4361ee; }
+#writing-scaffolding .vst-touch  { height: 100%; border-top: 5px solid #3f37c9; }
+#writing-scaffolding .vst-taste  { height: 85%; border-top: 5px solid #f72585; }
+#writing-scaffolding .vst-smell  { height: 65%; border-top: 5px solid #7209b7; }
+
+#writing-scaffolding .vst-tip {
+    background: #fff3cd;
+    border-left: 5px solid #ffecb5;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Responsive scaffolding */
+@media (max-width: 850px) {
+    #writing-scaffolding .vst-container { padding: 25px 15px; margin: 10px; }
+    #writing-scaffolding .vst-brick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    #writing-scaffolding .vst-frame-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 550px) {
+    #writing-scaffolding .vst-brick-grid { grid-template-columns: 1fr; }
+
+    #writing-scaffolding .vst-hand {
+        height: auto;
+        flex-direction: column;
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 15px;
+        gap: 10px;
+        border: 1px solid #dee2e6;
+    }
+
+    #writing-scaffolding .vst-finger {
+        width: 100% !important;
+        height: auto !important;
+        flex-direction: row;
+        justify-content: space-between;
+        border-radius: 8px;
+        border-top: none;
+        border-right: 6px solid;
+        padding: 12px;
+    }
+
+    #writing-scaffolding .vst-finger br { display: none; }
+
+    #writing-scaffolding .vst-sight  { border-right-color: #4cc9f0; background: #fff; }
+    #writing-scaffolding .vst-sound  { border-right-color: #4361ee; background: #fff; }
+    #writing-scaffolding .vst-touch  { border-right-color: #3f37c9; background: #fff; }
+    #writing-scaffolding .vst-taste  { border-right-color: #f72585; background: #fff; }
+    #writing-scaffolding .vst-smell  { border-right-color: #7209b7; background: #fff; }
+}
+
